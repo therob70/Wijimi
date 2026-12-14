@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e5dc">
+<title>Wijimi</title>
+
+<style>
+:root {
+  --background: #e9e5dc;
+  --surface: #f7f5ef;
+  --text: #303c3a;
+  --muted: #78817b;
+  --accent: #9a8060;
+  --border: #d9d3c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  padding: 32px 24px 12px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.tagline {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 28px 12px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0;
+}
+
+.clock {
+  margin-top: 22px;
+  font-size: 34px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.date {
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin: 25px 4px 15px;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  min-height: 130px;
+  padding: 20px 12px;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.tile:active {
+  transform: scale(0.97);
+}
+
+.tile .symbol {
+  display: block;
+  font-size: 29px;
+  margin-bottom: 13px;
+  color: var(--accent);
+}
+
+.tile strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.tile.wide {
+  grid-column: span 2;
+  min-height: 105px;
+}
+
+.help-button {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px;
+  letter-spacing: 1px;
+}
+
+.page {
+  display: none;
+  padding: 15px 5px;
+}
+
+.page.active {
+  display: block;
+}
+
+.back {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.page h2 {
+  font-weight: 400;
+  font-size: 27px;
+  margin-top: 35px;
+}
+
+.page p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.panel-symbol {
+  font-size: 38px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(30, 40, 37, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.help-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 30px 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.help-card h2 {
+  font-weight: 400;
+  font-size: 25px;
+}
+
+.help-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.help-card button {
+  margin-top: 15px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 12px;
+  background: var(--text);
+  color: white;
+  font-size: 16px;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 360px) {
+  main {
+    padding: 14px;
+  }
+  .tile {
+    min-height: 115px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">wiji<span>mi</span></div>
+  <div class="tagline">A little moment for you</div>
+</header>
+
+<main>
+
+  <section id="home">
+
+    <div class="welcome">
+      <h1 id="greeting">Welcome</h1>
+      <p>What would you like to do today?</p>
+      <div class="clock" id="clock">00:00</div>
+      <div class="date" id="date"></div>
+    </div>
+
+    <div class="section-title">Your Wijimi</div>
+
+    <div class="grid">
+
+      <button class="tile" onclick="openPage('movies')">
+        <span class="symbol">▹</span>
+        <strong>Movies & TV</strong>
+      </button>
+
+      <button class="tile" onclick="openPage('music')">
+        <span class="symbol">♫</span>
+        <strong>Music</strong>
+      </button>
+
+      <button class="tile" onclick="openPage('games')">
+        <span class="symbol">◇</span>
+        <strong>Brain Games</strong>
+      </button>
+
+      <button class="tile" onclick="openPage('creative')">
+        <span class="symbol">✎</span>
+        <strong>Creative</strong>
+      </button>
+
+      <button class="tile wide" onclick="openPage('gallery')">
+        <span class="symbol">▧</span>
+        <strong>Gallery</strong>
+      </button>
+
+    </div>
+
+    <button class="help-button" onclick="showHelp()">
+      How to use Wijimi
+    </button>
+
+  </section>
+
+  <section class="page" id="movies">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2>Movies & TV</h2>
+    <div class="panel">
+      <div class="panel-symbol">▹</div>
+      <p>Your favourite films and television programmes will live here.</p>
+    </div>
+  </section>
+
+  <section class="page" id="music">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2>Music</h2>
+    <div class="panel">
+      <div class="panel-symbol">♫</div>
+      <p>Your favourite music, ready to enjoy.</p>
+    </div>
+  </section>
+
+  <section class="page" id="games">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2>Brain Games</h2>
+    <div class="panel">
+      <div class="panel-symbol">◇</div>
+      <p>Relaxing activities and little challenges for the mind.</p>
+    </div>
+  </section>
+
+  <section class="page" id="creative">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2>Creative – Little Moments</h2>
+    <div class="panel">
+      <div class="panel-symbol">✎</div>
+      <p>A place to explore creativity, make artwork and enjoy creating something of your own.</p>
+    </div>
+  </section>
+
+  <section class="page" id="gallery">
+    <button class="back" onclick="goHome()">← Home</button>
+    <h2>Gallery</h2>
+    <div class="panel">
+      <div class="panel-symbol">▧</div>
+      <p>A personal collection of photographs and artwork to enjoy and revisit.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  WIJIMI · SIMPLE MOMENTS · YOUR SPACE
+</footer>
+
+<div class="overlay" id="helpOverlay">
+  <div class="help-card">
+    <h2>Welcome to Wijimi</h2>
+    <p>Tap a section to explore.</p>
+    <p>Swipe or scroll to see more.</p>
+    <p>Use the Home button to return.</p>
+    <p>Take your time. There's no rush.</p>
+    <button onclick="closeHelp()">Got it</button>
+  </div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString([], {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+
+  const hour = now.getHours();
+  let greeting = "Good evening";
+
+  if (hour < 12) greeting = "Good morning";
+  else if (hour < 18) greeting = "Good afternoon";
+
+  document.getElementById("greeting").textContent = greeting;
+}
+
+function openPage(id) {
+  document.getElementById("home").style.display = "none";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById("home").style.display = "block";
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function showHelp() {
+  document.getElementById("helpOverlay").classList.add("show");
+}
+
+function closeHelp() {
+  document.getElementById("helpOverlay").classList.remove("show");
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
