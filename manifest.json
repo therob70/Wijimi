@@ -1,0 +1,21 @@
+JSON
+
+{
+  "name": "Wijimi",
+  "short_name": "Wijimi",
+  "description": "A little moment for you",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e9e5dc",
+  "theme_color": "#e9e5dc",
+  "icons": [
+    {
+      "src": "./wijimi-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
