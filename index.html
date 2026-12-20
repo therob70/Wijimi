@@ -1,374 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4d8b7">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3d9bd">
 <meta name="description" content="Wijimi — a little moment for you.">
 <title>Wijimi</title>
 <style>
-:root {
-  color-scheme: light;
-  --ink: #344542; --muted: #667873;
-  --orange: #e58b43; --green: #70a783;
-  --blue: #6b9fca; --purple: #a58ac5;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-}
-* { box-sizing: border-box; }
-html { min-height: 100%; background: #eac8a7; }
-body {
-  margin: 0; min-height: 100vh; min-height: 100svh;
-  color: var(--ink); font-family: "Aptos","Segoe UI",Arial,sans-serif;
-  overflow-x: hidden;
-  background: linear-gradient(180deg,#f4d9bd 0%,#f4d9bd 16%,#f6c99f 34%,#e9b18e 48%,#a9c5bb 69%,#789e99 100%);
-}
-button { font: inherit; }
-.scene {
-  position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
-  background: radial-gradient(ellipse at 74% 27%,rgba(255,247,218,.95) 0 5%,rgba(255,232,191,.5) 12%,transparent 27%),
-    linear-gradient(180deg,#f3d9bd 0%,#f5c99f 38%,#b8c9b8 67%,#789c96 100%);
-}
-.scene::before {
-  content:""; position:absolute; left:-12%; right:-12%; bottom:24%; height:28%;
-  background:linear-gradient(180deg,rgba(102,133,119,.18),rgba(69,105,97,.68));
-  clip-path:polygon(0 76%,13% 48%,25% 63%,39% 25%,51% 58%,65% 35%,78% 60%,91% 30%,100% 56%,100% 100%,0 100%);
-  filter:blur(1px);
-}
-.scene::after {
-  content:""; position:absolute; left:-10%; right:-10%; bottom:0; height:39%;
-  background:linear-gradient(180deg,rgba(244,221,184,.15),rgba(51,94,91,.18)),
-    repeating-linear-gradient(176deg,rgba(255,255,255,.16) 0 1px,transparent 1px 18px),
-    linear-gradient(180deg,#9bb9ad 0%,#6f9992 48%,#547d79 100%);
-  clip-path:polygon(0 13%,12% 4%,25% 17%,38% 8%,53% 19%,68% 7%,83% 15%,100% 5%,100% 100%,0 100%);
-  opacity:.9;
-}
-.horizon-glow {
-  position:absolute; left:0; right:0; bottom:31%; height:15%;
-  background:linear-gradient(180deg,transparent,rgba(255,230,190,.34),transparent);
-  filter:blur(12px);
-}
-.page-shell {
-  width:min(100%,1240px); min-height:100vh; min-height:100svh; margin:0 auto;
-  padding:clamp(16px,3.2vw,38px) clamp(18px,4vw,52px) calc(24px + var(--safe-bottom));
-  display:flex; flex-direction:column; position:relative;
-}
-.topbar { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; min-height:58px; }
-.brand {
-  display:inline-flex; align-items:flex-start; color:#43544e; text-decoration:none;
-  font-family:"Trebuchet MS","Segoe UI",sans-serif; font-size:clamp(25px,3.2vw,35px);
-  font-weight:500; letter-spacing:-.9px; line-height:1; text-shadow:0 1px 12px rgba(255,255,255,.4);
-}
-.brand .m-mark,.brand .last-i { position:relative; display:inline-block; padding-bottom:8px; }
-.brand .m-mark { margin-right:1px; }
-.brand .m-dots { position:absolute; left:2px; right:1px; bottom:0; display:flex; justify-content:space-between; padding:0 1px; }
-.brand .m-dots i,.brand .last-dot { display:block; width:4px; height:4px; border-radius:50%; }
-.brand .m-dots i:nth-child(1) { background:var(--orange); }
-.brand .m-dots i:nth-child(2) { background:var(--green); }
-.brand .m-dots i:nth-child(3) { background:var(--blue); }
-.brand .last-dot { position:absolute; bottom:0; left:50%; transform:translateX(-50%); background:var(--purple); }
-.time-block { text-align:right; color:#43544e; text-shadow:0 1px 12px rgba(255,255,255,.45); flex:0 0 auto; }
-.clock { font-size:clamp(22px,3vw,31px); font-weight:300; letter-spacing:.5px; line-height:1.05; font-variant-numeric:tabular-nums; }
-.date { margin-top:5px; color:#596c65; font-size:clamp(10px,1.2vw,13px); }
-.home-content {
-  flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;
-  padding:clamp(26px,5vh,58px) 0 clamp(38px,8vh,92px); text-align:center;
-}
-.welcome { margin:0 0 clamp(34px,7vh,72px); color:#344943; text-shadow:0 1px 18px rgba(255,255,255,.55); }
-.welcome h1,.subpage h1 {
-  margin:0 0 11px; font-family:Georgia,"Times New Roman",serif;
-  font-size:clamp(27px,4vw,43px); line-height:1.16; font-weight:400; letter-spacing:-.5px;
-}
-.welcome p { margin:0; color:#536961; font-size:clamp(14px,1.8vw,19px); }
-.environment-row {
-  width:min(100%,780px); display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-  align-items:start; gap:clamp(8px,3.2vw,42px);
-}
-.environment {
-  border:0; padding:0; min-width:0; background:transparent; color:#344943;
-  display:flex; flex-direction:column; align-items:center; gap:11px; cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.environment:focus-visible,.settings-button:focus-visible,.home-button:focus-visible,
-.close-button:focus-visible,.category-card:focus-visible {
-  outline:3px solid rgba(52,69,66,.8); outline-offset:5px; border-radius:16px;
-}
-.orb {
-  width:clamp(58px,9.2vw,104px); height:clamp(58px,9.2vw,104px); border-radius:50%;
-  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,249,245,.78));
-  border:1px solid rgba(255,255,255,.96);
-  box-shadow:0 12px 28px rgba(50,74,68,.13),0 3px 7px rgba(255,255,255,.58) inset,0 -3px 8px rgba(105,128,117,.08) inset;
-  display:grid; place-items:center; position:relative; transition:transform .18s ease,box-shadow .18s ease;
-}
-.environment:hover .orb { transform:translateY(-3px); box-shadow:0 16px 30px rgba(50,74,68,.17),0 3px 7px rgba(255,255,255,.58) inset; }
-.environment:active .orb { transform:scale(.96); }
-.orb svg { width:37%; height:37%; stroke:#53645d; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; fill:none; }
-.led { position:absolute; width:8px; height:8px; bottom:12px; left:50%; transform:translateX(-50%); border-radius:50%; box-shadow:0 0 9px currentColor; }
-.brain .led { color:var(--orange); background:var(--orange); }
-.gallery .led { color:var(--green); background:var(--green); }
-.memory .led { color:var(--blue); background:var(--blue); }
-.creative .led { color:var(--purple); background:var(--purple); }
-.environment-label {
-  display:block; max-width:100%; color:#344943; font-size:clamp(10px,1.35vw,15px);
-  font-weight:500; letter-spacing:.1px; white-space:nowrap; text-shadow:0 1px 10px rgba(255,255,255,.55);
-}
-.bottom-bar { display:flex; justify-content:flex-end; align-items:center; min-height:38px; }
-.settings-button {
-  width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.55);
-  border-radius:50%; background:rgba(255,255,255,.27); color:#435b53; cursor:pointer;
-  box-shadow:0 3px 12px rgba(49,75,67,.08);
-}
-.settings-button svg { width:18px; height:18px; }
-.subpage {
-  display:none; flex:1; width:min(100%,850px); margin:0 auto;
-  padding:clamp(36px,8vh,90px) 0 40px; text-align:center;
-}
-.subpage.active { display:flex; flex-direction:column; align-items:center; }
-.subpage h1 { font-size:clamp(29px,4vw,43px); color:#344943; text-shadow:0 1px 15px rgba(255,255,255,.6); }
-.subpage p {
-  max-width:600px; margin:0; color:#4f655d; font-size:clamp(15px,1.8vw,19px);
-  line-height:1.65; text-shadow:0 1px 12px rgba(255,255,255,.5);
-}
-.category-grid {
-  width:min(100%,760px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px; margin-top:30px;
-}
-.category-card {
-  min-height:142px; padding:20px 14px; border:1px solid rgba(255,255,255,.82);
-  border-radius:19px; background:rgba(255,255,255,.55); color:#40564e;
-  box-shadow:0 9px 24px rgba(48,73,66,.09); cursor:pointer;
-}
-.category-card .symbol { display:block; font-size:29px; margin-bottom:12px; color:var(--blue); }
-.category-card strong { display:block; font-size:16px; font-weight:500; }
-.category-card small { display:block; margin-top:7px; color:#667873; font-size:13px; line-height:1.4; }
-.quiet-panel {
-  width:min(100%,600px); min-height:150px; margin-top:30px; padding:28px;
-  display:grid; place-items:center; border:1px solid rgba(255,255,255,.7);
-  border-radius:22px; background:rgba(255,255,255,.48);
-  box-shadow:0 12px 30px rgba(48,73,66,.08); color:#50665e; line-height:1.6;
-}
-.home-button,.close-button {
-  margin-top:30px; padding:12px 22px; border:1px solid rgba(255,255,255,.85);
-  border-radius:24px; background:rgba(255,255,255,.72); color:#40564e;
-  box-shadow:0 5px 16px rgba(48,73,66,.09); cursor:pointer;
-}
-.settings-panel {
-  position:fixed; right:clamp(14px,4vw,42px); bottom:calc(70px + var(--safe-bottom)); z-index:5;
-  width:min(300px,calc(100vw - 28px)); padding:22px; border:1px solid rgba(255,255,255,.9);
-  border-radius:20px; background:rgba(250,250,246,.94); box-shadow:0 14px 40px rgba(43,65,58,.2); display:none;
-}
-.settings-panel.open { display:block; }
-.settings-panel h2 { margin:0 0 9px; font-size:19px; font-weight:500; }
-.settings-panel p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
-.settings-panel .close-button { margin-top:17px; padding:9px 16px; }
-@media (max-width:520px) {
-  .page-shell { padding:18px 17px calc(18px + var(--safe-bottom)); }
-  .topbar { min-height:48px; }
-  .home-content { padding-top:25px; padding-bottom:48px; }
-  .welcome { margin-bottom:42px; }
-  .environment-row { gap:5px; }
-  .orb { width:clamp(54px,15.5vw,70px); height:clamp(54px,15.5vw,70px); }
-  .led { width:6px; height:6px; bottom:8px; }
-  .environment { gap:9px; }
-  .environment-label { font-size:clamp(9px,2.7vw,11px); letter-spacing:-.15px; }
-  .bottom-bar { min-height:34px; }
-  .settings-button { width:34px; height:34px; }
-  .category-grid { grid-template-columns:1fr; max-width:420px; }
-  .category-card { min-height:94px; text-align:left; display:grid; grid-template-columns:46px 1fr; align-items:center; column-gap:12px; }
-  .category-card .symbol { grid-row:span 2; margin:0; text-align:center; }
-  .category-card small { margin-top:3px; }
-}
-@media (max-width:350px) {
-  .page-shell { padding-left:12px; padding-right:12px; }
-  .environment-label { font-size:9px; }
-  .orb { width:52px; height:52px; }
-}
-@media (min-width:900px) and (min-height:600px) { .home-content { padding-bottom:9vh; } }
-@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+:root{--ink:#344943;--muted:#60736b;--orange:#df914e;--green:#76a486;--blue:#729fc0;--purple:#a58ac5;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Aptos","Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#f3d9bd 0%,#f5c99f 38%,#b8c9b8 67%,#789c96 100%);background-attachment:fixed}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{width:min(100%,1050px);min-height:100vh;margin:auto;padding:22px clamp(16px,4vw,44px) 28px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center}.brand{font:500 32px "Trebuchet MS",sans-serif;letter-spacing:-1px;color:#43544e}.brand span{display:inline-block}.clock{text-align:right;font-size:25px;font-weight:300;font-variant-numeric:tabular-nums}.date{font-size:12px;color:var(--muted);margin-top:3px}
+.home{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:55px 0 70px}.welcome{margin-bottom:48px}.welcome h1,.page h1{font:400 clamp(29px,4vw,43px) Georgia,serif;margin:0 0 10px}.welcome p,.intro{font-size:clamp(15px,1.8vw,19px);color:#536961;margin:0}
+.envs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,3vw,38px);width:min(100%,760px)}.env{border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0}.orb{width:clamp(64px,9vw,100px);height:clamp(64px,9vw,100px);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,rgba(247,249,245,.78));border:1px solid #fff;box-shadow:0 12px 28px #324a4422,inset 0 3px 7px #fff9;position:relative;transition:transform .18s}.env:active .orb{transform:scale(.96)}.orb svg{width:38%;height:38%;stroke:#53645d;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.dot{position:absolute;bottom:10px;width:7px;height:7px;border-radius:50%;background:var(--tone);box-shadow:0 0 9px var(--tone)}.env strong{font-size:clamp(10px,1.4vw,15px);font-weight:500;white-space:nowrap}.brain{--tone:var(--orange)}.gallery{--tone:var(--green)}.memory{--tone:var(--blue)}.creative{--tone:var(--purple)}
+.page{display:none;flex:1;width:min(100%,800px);margin:0 auto;padding:48px 0 35px;text-align:center}.page.active{display:flex;flex-direction:column;align-items:center}.page h1{color:#344943}.intro{max-width:620px;line-height:1.55}.content{width:100%;margin-top:28px}.panel{background:var(--glass);border:1px solid #ffffffc9;border-radius:20px;padding:22px;box-shadow:0 10px 28px #30494214;margin:12px 0;text-align:left}.panel h2{font-size:19px;font-weight:500;margin:0 0 12px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.btn{border:1px solid #fff;background:#ffffffc9;color:#40564e;border-radius:22px;padding:11px 18px;box-shadow:0 4px 13px #30494212}.btn.primary{background:#557d70;color:white;border-color:#557d70}.btn:focus-visible,.env:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #435b53;outline-offset:3px}.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.choice{flex:1 1 100px;border:1px solid #fff;border-radius:14px;background:#fff9;padding:14px;color:var(--ink)}.choice:disabled{opacity:.6}.status{min-height:24px;color:#526b5e;margin-top:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:#fff9;border:1px solid #fff;border-radius:15px;padding:15px;text-align:left}.mini strong{display:block;margin-bottom:5px}.mini p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}textarea,input[type=text]{width:100%;border:1px solid #d6dfd8;border-radius:12px;padding:13px;background:#fff;color:#344943}textarea{min-height:110px;resize:vertical}.homebtn{margin:28px 0 8px}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.photo{position:relative}.photo button{position:absolute;right:5px;top:5px;border:0;border-radius:50%;background:#fff;color:#344943;width:28px;height:28px}.fact{font:400 20px Georgia,serif;line-height:1.5}.music-track{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #dce5dd}.music-track:last-child{border:0}.settings{align-self:flex-end;margin-top:15px}.small{font-size:12px;color:var(--muted)}
+@media(max-width:520px){.shell{padding:18px 14px 22px}.home{padding:42px 0 55px}.envs{gap:5px}.orb{width:clamp(55px,15vw,72px);height:clamp(55px,15vw,72px)}.env{gap:9px}.env strong{font-size:clamp(9px,2.7vw,11px);letter-spacing:-.2px}.dot{bottom:8px;width:6px;height:6px}.cards{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="scene" aria-hidden="true"><div class="horizon-glow"></div></div>
-<div class="page-shell">
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Wijimi home" onclick="showHome(); return false;">
-      <span>wiji</span><span class="m-mark">m<span class="m-dots"><i></i><i></i><i></i></span></span><span class="last-i">i<span class="last-dot"></span></span>
-    </a>
-    <div class="time-block" aria-label="Current date and time">
-      <div class="clock" id="clock">--:--</div><div class="date" id="date"></div>
-    </div>
-  </header>
-
-  <main class="home-content" id="homeView">
-    <section class="welcome">
-      <h1 id="greeting">Welcome</h1>
-      <p>What would you like to do today?</p>
-    </section>
-    <nav class="environment-row" aria-label="Wijimi environments">
-      <button class="environment brain" type="button" onclick="openEnvironment('brain')">
-        <span class="orb" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path d="M24 8c-5-5-13-1-13 6-6 2-7 11-2 15-2 7 4 12 10 10 2 4 7 4 10 1V11c-1-2-3-3-5-3Z"/><path d="M24 13v25M17 16c4 0 7 3 7 7M12 27c4-2 9 0 10 4M31 17c4-1 7 2 7 6M30 31c3-2 6-1 8 1"/></svg>
-          <span class="led"></span>
-        </span><span class="environment-label">Brain Games</span>
-      </button>
-      <button class="environment gallery" type="button" onclick="openEnvironment('gallery')">
-        <span class="orb" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="4"/><circle cx="18" cy="19" r="3"/><path d="m10 33 10-9 7 6 5-5 7 8"/></svg>
-          <span class="led"></span>
-        </span><span class="environment-label">Gallery</span>
-      </button>
-      <button class="environment memory" type="button" onclick="openEnvironment('memory')">
-        <span class="orb" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path d="M24 39S8 30 8 18c0-6 8-10 16-2 8-8 16-4 16 2 0 12-16 21-16 21Z"/><path d="M16 24h5l3-6 4 12 3-6h3"/></svg>
-          <span class="led"></span>
-        </span><span class="environment-label">Memory Lane</span>
-      </button>
-      <button class="environment creative" type="button" onclick="openEnvironment('creative')">
-        <span class="orb" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path d="m9 34 3-9L31 6a4 4 0 0 1 6 6L18 31l-9 3Z"/><path d="m27 10 6 6M12 25l6 6M8 40h32"/></svg>
-          <span class="led"></span>
-        </span><span class="environment-label">Creative</span>
-      </button>
-    </nav>
-  </main>
-
-  <main class="subpage" id="environmentView" aria-live="polite">
-    <h1 id="environmentTitle">Welcome</h1>
-    <p id="environmentIntro">Take your time. There's no rush.</p>
-    <div id="environmentContent"></div>
-    <button class="home-button" type="button" onclick="showHome()">Home</button>
-  </main>
-
-  <footer class="bottom-bar">
-    <button class="settings-button" type="button" aria-label="Settings" aria-expanded="false" onclick="toggleSettings()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.02a1.7 1.7 0 0 0-1.78.62l-.05.08h-3.4l-.04-.08a1.7 1.7 0 0 0-1.79-.62l-.08.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.6 15l-.09-.04v-3.4l.09-.04a1.7 1.7 0 0 0-.35-1.88l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.79-.62l.04-.08h3.4l.05.08a1.7 1.7 0 0 0 1.78.62l.09-.02 1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 12l.09.04v2.92z" transform="translate(-2 -2) scale(1.16)"></path>
-      </svg>
-    </button>
-  </footer>
+<div class="shell">
+<header><div class="brand" aria-label="Wijimi">wiji<span style="position:relative">m<span style="position:absolute;left:2px;right:1px;bottom:-5px;display:flex;justify-content:space-between"><i style="width:4px;height:4px;border-radius:50%;background:#df914e"></i><i style="width:4px;height:4px;border-radius:50%;background:#76a486"></i><i style="width:4px;height:4px;border-radius:50%;background:#729fc0"></i></span></span><span style="position:relative">i<i style="position:absolute;bottom:-5px;left:45%;width:4px;height:4px;border-radius:50%;background:#a58ac5"></i></span></div><div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div></header>
+<main class="home" id="home">
+<section class="welcome"><h1 id="greeting">Welcome</h1><p>What would you like to do today?</p></section>
+<nav class="envs" aria-label="Wijimi environments">
+<button class="env brain" onclick="openPage('brain')"><span class="orb"><svg viewBox="0 0 48 48"><path d="M24 8c-5-5-13-1-13 6-6 2-7 11-2 15-2 7 4 12 10 10 2 4 7 4 10 1V11c-1-2-3-3-5-3Z"/><path d="M24 13v25M17 16c4 0 7 3 7 7M12 27c4-2 9 0 10 4M31 17c4-1 7 2 7 6M30 31c3-2 6-1 8 1"/></svg><i class="dot"></i></span><strong>Brain Games</strong></button>
+<button class="env gallery" onclick="openPage('gallery')"><span class="orb"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="4"/><circle cx="18" cy="19" r="3"/><path d="m10 33 10-9 7 6 5-5 7 8"/></svg><i class="dot"></i></span><strong>Gallery</strong></button>
+<button class="env memory" onclick="openPage('memory')"><span class="orb"><svg viewBox="0 0 48 48"><path d="M24 39S8 30 8 18c0-6 8-10 16-2 8-8 16-4 16 2 0 12-16 21-16 21Z"/><path d="M16 24h5l3-6 4 12 3-6h3"/></svg><i class="dot"></i></span><strong>Memory Lane</strong></button>
+<button class="env creative" onclick="openPage('creative')"><span class="orb"><svg viewBox="0 0 48 48"><path d="m9 34 3-9L31 6a4 4 0 0 1 6 6L18 31l-9 3Z"/><path d="m27 10 6 6M12 25l6 6M8 40h32"/></svg><i class="dot"></i></span><strong>Creative Moments</strong></button>
+</nav>
+</main>
+<section class="page" id="page"><h1 id="pageTitle"></h1><p class="intro" id="pageIntro"></p><div class="content" id="content"></div><button class="btn homebtn" onclick="goHome()">Home</button></section>
+<button class="btn settings" onclick="showSettings()">Settings</button>
 </div>
-
-<aside class="settings-panel" id="settingsPanel" aria-label="Settings panel">
-  <h2>Wijimi settings</h2>
-  <p>More ways to make Wijimi feel comfortable will be introduced as the experience develops.</p>
-  <button class="close-button" type="button" onclick="toggleSettings(false)">Close</button>
-</aside>
-
 <script>
-const environments = {
-  brain: {
-    title: "Brain Games",
-    intro: "A little time for puzzles, games and gentle challenges.",
-    content: '<div class="quiet-panel">Brain Games will bring together enjoyable activities for the mind.</div>'
-  },
-  gallery: {
-    title: "Gallery",
-    intro: "A place for photographs, pictures and things worth revisiting.",
-    content: '<div class="quiet-panel">Your personal gallery will live here.</div>'
-  },
-  memory: {
-    title: "Memory Lane",
-    intro: "A gentle journey through familiar music, entertainment and moments from the past.",
-    content: `<div class="category-grid">
-      <button class="category-card" type="button" onclick="openMemoryCategory('music')">
-        <span class="symbol" aria-hidden="true">♫</span><strong>Music</strong><small>Favourite songs and familiar sounds</small>
-      </button>
-      <button class="category-card" type="button" onclick="openMemoryCategory('tv')">
-        <span class="symbol" aria-hidden="true">▹</span><strong>TV &amp; Movies</strong><small>Favourite programmes and films</small>
-      </button>
-      <button class="category-card" type="button" onclick="openMemoryCategory('history')">
-        <span class="symbol" aria-hidden="true">◷</span><strong>Historical Facts</strong><small>People, places and events from the past</small>
-      </button>
-    </div>`
-  },
-  creative: {
-    title: "Creative",
-    intro: "A welcoming space to explore creativity and enjoy personal expression.",
-    content: '<div class="quiet-panel">Creative activities and opportunities to make something your own will live here.</div>'
-  }
-};
-
-const memoryCategories = {
-  music: { title:"Music", intro:"Familiar songs and favourite sounds, ready to enjoy.", content:"Your music collection will live here." },
-  tv: { title:"TV & Movies", intro:"Favourite programmes, familiar faces and films to enjoy.", content:"Television programmes and movies will live here." },
-  history: { title:"Historical Facts", intro:"People, places and events that shaped the past.", content:"Historical stories, facts and familiar moments will live here." }
-};
-
-const homeView = document.getElementById("homeView");
-const environmentView = document.getElementById("environmentView");
-const settingsPanel = document.getElementById("settingsPanel");
-const settingsButton = document.querySelector(".settings-button");
-let currentPage = "home";
-
-function updateClock() {
-  const now = new Date();
-  document.getElementById("clock").textContent = now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-  document.getElementById("date").textContent = now.toLocaleDateString([], {weekday:"long",day:"numeric",month:"long"});
-  const hour = now.getHours();
-  document.getElementById("greeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-}
-
-function renderPage(title, intro, content, pageKey) {
-  currentPage = pageKey;
-  document.getElementById("environmentTitle").textContent = title;
-  document.getElementById("environmentIntro").textContent = intro;
-  document.getElementById("environmentContent").innerHTML = content;
-  homeView.style.display = "none";
-  environmentView.classList.add("active");
-  toggleSettings(false);
-  window.scrollTo(0,0);
-}
-
-function openEnvironment(key) {
-  const item = environments[key];
-  if (!item) return;
-  renderPage(item.title,item.intro,item.content,key);
-  history.pushState({wijimiPage:key},"","#"+key);
-}
-
-function openMemoryCategory(key) {
-  const item = memoryCategories[key];
-  if (!item) return;
-  const content = `<div class="quiet-panel">${item.content}</div><button class="home-button" type="button" onclick="openEnvironment('memory')">Back to Memory Lane</button>`;
-  renderPage(item.title,item.intro,content,"memory-"+key);
-  history.pushState({wijimiPage:"memory-"+key},"","#memory-"+key);
-}
-
-function showHome() {
-  currentPage = "home";
-  environmentView.classList.remove("active");
-  homeView.style.display = "flex";
-  toggleSettings(false);
-  if (location.hash) history.replaceState({wijimiPage:"home"},"",location.pathname+location.search);
-  window.scrollTo(0,0);
-}
-
-function toggleSettings(force) {
-  const shouldOpen = typeof force === "boolean" ? force : !settingsPanel.classList.contains("open");
-  settingsPanel.classList.toggle("open",shouldOpen);
-  settingsButton.setAttribute("aria-expanded",String(shouldOpen));
-}
-
-function restorePage(key) {
-  if (!key || key === "home") { showHome(); return; }
-  if (key.startsWith("memory-")) {
-    const category = memoryCategories[key.slice(7)];
-    if (category) {
-      const content = `<div class="quiet-panel">${category.content}</div><button class="home-button" type="button" onclick="openEnvironment('memory')">Back to Memory Lane</button>`;
-      renderPage(category.title,category.intro,content,key);
-      return;
-    }
-  }
-  if (environments[key]) {
-    const item = environments[key];
-    renderPage(item.title,item.intro,item.content,key);
-  } else showHome();
-}
-
-window.addEventListener("popstate",event => restorePage(event.state && event.state.wijimiPage));
-document.addEventListener("keydown",event => { if (event.key === "Escape") toggleSettings(false); });
-updateClock();
-window.setInterval(updateClock,30000);
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});$('greeting').textContent=d.getHours()<12?'Good morning':d.getHours()<18?'Good afternoon':'Good evening'}tick();setInterval(tick,30000);
+const titles={brain:'Brain Games',gallery:'Gallery',memory:'Memory Lane',creative:'Creative Moments'};
+function openPage(key){$('home').style.display='none';$('page').classList.add('active');$('pageTitle').textContent=titles[key];$('pageIntro').textContent=({brain:'Enjoy a little puzzle. There is no score and no rush.',gallery:'Keep favourite photographs close at hand.',memory:'Familiar music, programmes and stories from the past.',creative:'A gentle space to write, draw and make something.'})[key];({brain:brain,gallery:gallery,memory:memory,creative:creative}[key])();history.pushState({page:key},'', '#'+key);window.scrollTo(0,0)}
+function goHome(){ $('page').classList.remove('active');$('home').style.display='flex';history.replaceState({page:'home'},' ',location.pathname+location.search);window.scrollTo(0,0)}
+window.addEventListener('popstate',e=>{if(e.state&&e.state.page)openPage(e.state.page);else goHome()});
+function panel(html){$('content').innerHTML=html}
+let gameIndex=0,score=0;
+const games=[
+{q:'Which number comes next?  2 · 4 · 6 · 8 · ?',a:['9','10','12'],correct:'10',why:'The numbers go up by two each time.'},
+{q:'Which one is a fruit?',a:['Carrot','Apple','Potato'],correct:'Apple',why:'An apple is a fruit.'},
+{q:'Which day comes after Tuesday?',a:['Monday','Wednesday','Friday'],correct:'Wednesday',why:'Wednesday follows Tuesday.'},
+{q:'What do bees make?',a:['Honey','Bread','Cheese'],correct:'Honey',why:'Bees make honey from flower nectar.'}
+];
+function brain(){gameIndex=0;score=0;showQuestion()}
+function showQuestion(){const g=games[gameIndex%games.length];panel('<div class="panel"><h2 id="question"></h2><div class="choices" id="choices"></div><p class="status" id="feedback" aria-live="polite">Choose the answer that feels right.</p><div class="btnrow"><button class="btn" onclick="nextQuestion()">Another question</button></div><p class="small">A little practice, just for enjoyment.</p></div>');$('question').textContent=g.q;g.a.forEach(a=>{const b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>{$('feedback').textContent=a===g.correct?'That’s right. '+g.why:'Good try. '+g.why;[...$('choices').children].forEach(x=>x.disabled=true)};$('choices').appendChild(b)})}
+function nextQuestion(){gameIndex++;showQuestion()}
+let dbPromise;
+function db(){if(!('indexedDB'in window))return Promise.reject('Photo storage is unavailable in this browser.');if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('WijimiGallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return dbPromise}
+async function gallery(){panel('<div class="panel"><h2>Your photographs</h2><p class="muted">Choose pictures from this device. They stay on this device and can be viewed without internet.</p><input id="photoFiles" type="file" accept="image/*" multiple><div class="photo-grid" id="photos" style="margin-top:15px"></div><p class="small">Only add pictures you are happy to keep on this device.</p></div>');$('photoFiles').onchange=async e=>{for(const file of e.target.files){if(!file.type.startsWith('image/'))continue;const database=await db();await new Promise((resolve,reject)=>{const tx=database.transaction('photos','readwrite');tx.objectStore('photos').add({name:file.name,blob:file});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}loadPhotos()};await loadPhotos()}
+async function loadPhotos(){const el=$('photos');if(!el)return;el.innerHTML='';try{const database=await db();const all=await new Promise((resolve,reject)=>{const r=database.transaction('photos').objectStore('photos').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});all.forEach(item=>{const wrap=document.createElement('div');wrap.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(item.blob);img.alt=item.name||'Saved photograph';const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Delete photograph');del.onclick=async()=>{await new Promise(resolve=>{const tx=database.transaction('photos','readwrite');tx.objectStore('photos').delete(item.id);tx.oncomplete=resolve});loadPhotos()};wrap.append(img,del);el.append(wrap)})}catch(e){el.textContent='Photo storage could not be opened on this device.'}}
+function memory(){panel('<div class="cards"><div class="mini"><strong>♫ Music</strong><p>Play music files already stored on this device.</p><div class="btnrow"><label class="btn" for="audioFile">Choose music</label><input id="audioFile" type="file" accept="audio/*" hidden></div><audio id="player" controls style="width:100%;margin-top:14px"></audio><p class="small">Music files are not included; choose your own files.</p></div><div class="mini"><strong>TV &amp; Movies</strong><p>A place for familiar programmes and films you choose to add.</p><p class="small">Your own video files can be opened from this device in a later build.</p></div><div class="mini"><strong>Historical Facts</strong><p>Small prompts to spark memories and conversation.</p><button class="btn" onclick="showFact()">Discover a fact</button><p class="fact" id="fact" aria-live="polite"></p></div></div>');$('audioFile').onchange=e=>{const f=e.target.files[0];if(f){$('player').src=URL.createObjectURL(f);$('player').play().catch(()=>{})}}}
+const facts=['The first modern Olympic Games were held in Athens in 1896.','The first manned Moon landing took place in 1969.','The Beatles released their first album, Please Please Me, in 1963.','The first public telephone exchange in Ireland opened in Dublin in 1880.','The first episode of Doctor Who was broadcast in 1963.'];let factIndex=0;function showFact(){$('fact').textContent=facts[factIndex++%facts.length]}
+const prompts=['A song that always makes me smile…','A place I remember fondly…','Something I loved doing when I was younger…','A person who taught me something important…'];
+function creative(){panel('<div class="panel"><h2>A moment to remember</h2><p class="muted" id="prompt"></p><textarea id="writing" placeholder="Write a few words, or leave it for another time…"></textarea><div class="btnrow"><button class="btn primary" onclick="saveWriting()">Save my words</button><button class="btn" onclick="newPrompt()">Another idea</button></div><p class="status" id="writeStatus" aria-live="polite"></p></div><div class="panel"><h2>Saved moments</h2><div id="savedWriting"></div></div>');newPrompt();renderWriting()}
+let promptIndex=0;function newPrompt(){$('prompt').textContent=prompts[promptIndex++%prompts.length]}
+function saveWriting(){const value=$('writing').value.trim();if(!value){$('writeStatus').textContent='Write a few words first, if you feel like it.';return}const entries=JSON.parse(localStorage.getItem('wijimiMoments')||'[]');entries.unshift({text:value,date:new Date().toLocaleDateString()});localStorage.setItem('wijimiMoments',JSON.stringify(entries));$('writing').value='';$('writeStatus').textContent='Your moment has been saved on this device.';renderWriting()}
+function renderWriting(){const el=$('savedWriting');if(!el)return;const entries=JSON.parse(localStorage.getItem('wijimiMoments')||'[]');el.innerHTML=entries.length?entries.map(x=>'<div class="music-track"><span>'+escapeText(x.text)+'</span><span class="small">'+x.date+'</span></div>').join(''):'<p class="muted">Your saved moments will appear here.</p>'}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showSettings(){panel('<div class="panel"><h2>Settings</h2><p class="muted">This first prototype keeps settings simple. More personal choices can be added after the activities are tested.</p><p class="small">Wijimi is designed to work offline. Your saved writing and gallery photos stay in this browser on this device.</p></div>')}
 </script>
 </body>
 </html>
