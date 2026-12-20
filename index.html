@@ -83,47 +83,95 @@ window.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contains
 function memory(){
 panel(`
 <div class="panel">
-  <h2>Music from the past</h2>
-  <p class="muted">A little starter collection of older recordings. Press play to listen online.</p>
-  <div class="mini" style="margin-top:14px">
+  <h2>Welcome to Memory Lane</h2>
+  <p class="muted">Choose something familiar to enjoy. There is no rush.</p>
+  <div class="choices" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
+    <button class="choice" onclick="memoryTab('westerns')">🤠<br><strong>Westerns</strong><br><span class="small">Cowboys and classic films</span></button>
+    <button class="choice" onclick="memoryTab('football')">⚽<br><strong>Football</strong><br><span class="small">Great games and memories</span></button>
+    <button class="choice" onclick="memoryTab('music')">🎵<br><strong>Music</strong><br><span class="small">Songs from the past</span></button>
+    <button class="choice" onclick="memoryTab('television')">📺<br><strong>Television & memories</strong><br><span class="small">Familiar faces and stories</span></button>
+  </div>
+</div>
+<div id="memoryShelf"></div>
+`);
+memoryTab('westerns');
+}
+function memoryTab(which){
+const shelves={
+westerns:`
+<div class="panel">
+  <h2>🤠 A little time in the Old West</h2>
+  <p class="muted">A couple of classic Westerns to get us started. Choose a film to open its online player.</p>
+  <div class="mini" style="margin-top:12px">
+    <strong>West of the Divide (1934)</strong>
+    <p class="muted">John Wayne stars in this early Western, with George “Gabby” Hayes. Black-and-white, with cattle-rustling and frontier adventure.</p>
+    <div class="btnrow"><a class="btn primary" href="https://publicdomainmovie.net/movie/west-of-the-divide" target="_blank" rel="noopener">Watch this Western</a></div>
+  </div>
+  <div class="mini" style="margin-top:12px">
+    <strong>Angel and the Badman (1947)</strong>
+    <p class="muted">A classic Western starring John Wayne. A quieter story of an outlaw, a Quaker family and a chance to change his ways.</p>
+    <div class="btnrow"><a class="btn" href="https://stream.soapbox.community/classics" target="_blank" rel="noopener">Find it in the Western classics collection</a></div>
+  </div>
+  <p class="small">These are links to external streaming pages, not films stored inside Wijimi. Availability and copyright status can vary by country. We will verify Irish and EU rights before offering downloads or including films in a commercial library.</p>
+</div>
+<div class="panel">
+  <h2>Remember the Westerns?</h2>
+  <p class="muted">Who was your favourite cowboy? John Wayne, Roy Rogers, Gene Autry, or someone else? Did you prefer the good guys, the horses, or the big adventures?</p>
+</div>`,
+football:`
+<div class="panel">
+  <h2>⚽ Football through the years</h2>
+  <p class="muted">A first taste of the old matches and famous moments.</p>
+  <div class="mini" style="margin-top:12px">
+    <strong>Fight for the F.A. Cup — BFI National Archive</strong>
+    <p class="muted">Kenneth Wolstenholme looks back over more than 30 years of FA Cup finals, with familiar names including Dixie Dean, Stanley Matthews and Danny Blanchflower.</p>
+    <iframe title="BFI Fight for the FA Cup archive film" src="https://www.youtube-nocookie.com/embed/irlpmu-kPtw" width="100%" height="220" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="border:0;border-radius:10px"></iframe>
+    <p class="small">BFI National Archive video on YouTube. Streaming requires internet.</p>
+  </div>
+  <div class="mini" style="margin-top:12px">
+    <strong>Classic World Cup moments</strong>
+    <p class="muted">Explore historic World Cup matches and famous tournament moments through the official FIFA archive.</p>
+    <div class="btnrow"><a class="btn" href="https://www.archives.fifa.com/" target="_blank" rel="noopener">Open FIFA football archive</a><a class="btn" href="https://www.itv.com/watch/world-cup-classics/10a3062" target="_blank" rel="noopener">World Cup Classics on ITVX</a></div>
+  </div>
+  <div class="mini" style="margin-top:12px">
+    <strong>More historic matches</strong>
+    <p class="muted">Footballia has a large online collection of historic full matches. Availability may vary and it is an external service.</p>
+    <div class="btnrow"><a class="btn" href="https://footballia.eu/" target="_blank" rel="noopener">Explore Footballia</a></div>
+  </div>
+  <p class="small">These are online links, not offline Wijimi downloads. Football footage is usually protected by broadcast and competition rights; we would need permission before storing or distributing it in Wijimi.</p>
+</div>
+<div class="panel">
+  <h2>Football memories</h2>
+  <p class="muted">Which team did you follow? Did you play yourself? Who was the best player you ever watched? Was there a match you never forgot?</p>
+</div>`,
+music:`
+<div class="panel">
+  <h2>🎵 Music from the past</h2>
+  <p class="muted">A small starter collection. Press play to listen online.</p>
+  <div class="mini" style="margin-top:12px">
     <strong>Sad Blues — Norfolk Jazz Quartet (1924)</strong>
-    <p class="muted">A vintage 78 rpm jazz recording, listed as public domain in the United States. The recording is hosted by the Internet Archive.</p>
+    <p class="muted">A vintage 78 rpm jazz recording hosted by the Internet Archive.</p>
     <iframe title="Sad Blues audio player" src="https://archive.org/embed/78_sad-blues_norfolk-jazz-quartet-tuston-hare-hollins-williams_gbia0418705b" width="100%" height="90" frameborder="0" allow="autoplay" loading="lazy" style="border:0;border-radius:10px"></iframe>
     <p class="small"><a href="https://archive.org/details/78_sad-blues_norfolk-jazz-quartet-tuston-hare-hollins-williams_gbia0418705b" target="_blank" rel="noopener">Open recording and rights information</a></p>
   </div>
   <div class="mini" style="margin-top:12px">
     <strong>More classical music</strong>
-    <p class="muted">Explore recordings from Musopen. Check the licence attached to each individual recording before reusing it.</p>
+    <p class="muted">Explore recordings from Musopen. Check the licence attached to each individual recording.</p>
     <a class="btn" href="https://musopen.org/music/" target="_blank" rel="noopener">Explore Musopen</a>
   </div>
-</div>
+  <p class="small">Streaming needs internet. We will add selected songs from your playlist as a separate, properly licensed collection.</p>
+</div>`,
+television:`
 <div class="panel">
-  <h2>Classic films</h2>
-  <p class="muted">A first film to try. The Internet Archive player streams the film when online.</p>
-  <div class="mini">
-    <strong>His Girl Friday (1940)</strong>
-    <p class="muted">A fast-moving newsroom comedy starring Cary Grant and Rosalind Russell. Listed as public domain in the United States.</p>
-    <iframe title="His Girl Friday film player" src="https://archive.org/embed/HisGirlFriday1940" width="100%" height="230" frameborder="0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0;border-radius:10px"></iframe>
-    <p class="small"><a href="https://archive.org/details/HisGirlFriday1940" target="_blank" rel="noopener">Open film and rights information</a></p>
-  </div>
-  <div class="mini" style="margin-top:12px">
-    <strong>Discover more free classics</strong>
-    <p class="muted">A curated catalogue of films marked public domain or Creative Commons, with the source and licence shown for each title.</p>
-    <a class="btn" href="https://live.geyetv.com/movies/free" target="_blank" rel="noopener">Browse free classic films</a>
-  </div>
-</div>
-<div class="panel">
-  <h2>Little trips down memory lane</h2>
-  <p class="muted">Gentle conversation starters from familiar decades.</p>
-  <div class="cards">
-    <div class="mini"><strong>The 1950s</strong><p>What songs were playing on the radio? Which dances were popular? What was your favourite place to go?</p></div>
-    <div class="mini"><strong>The 1960s</strong><p>Do you remember the first television programme you loved? Was there a singer you never missed?</p></div>
-  </div>
-</div>
-<div class="panel">
-  <p class="small">Online streaming needs an internet connection. This is a starter test collection, not a final rights-cleared commercial catalogue. Copyright can differ by country; check each recording and film's licence and territorial status before distributing Wijimi or bundling media for offline use.</p>
-</div>`);
+  <h2>📺 Familiar programmes and memories</h2>
+  <p class="muted">This shelf is ready for familiar television, comedy, documentaries and personal favourites. We will only add programmes when we have a reliable, legitimate source.</p>
+  <div class="mini"><strong>Remember the old days?</strong><p>Which programmes did you look forward to? Was there a comedian, presenter or actor you always enjoyed?</p></div>
+  <div class="mini" style="margin-top:12px"><strong>Make it personal</strong><p>We can add Jimmy’s favourite shows and clips here as we identify them and confirm how they can be played.</p></div>
+</div>`
+};
+$('memoryShelf').innerHTML=shelves[which]||shelves.westerns;
 }
+
 const facts=['The first modern Olympic Games were held in Athens in 1896.','The first manned Moon landing took place in 1969.','The Beatles released their first album, Please Please Me, in 1963.','The first public telephone exchange in Ireland opened in Dublin in 1880.','The first episode of Doctor Who was broadcast in 1963.'];let factIndex=0;function showFact(){$('fact').textContent=facts[factIndex++%facts.length]}
 const prompts=['A song that always makes me smile…','A place I remember fondly…','Something I loved doing when I was younger…','A person who taught me something important…'];
 function creative(){panel('<div class="panel"><h2>A moment to remember</h2><p class="muted" id="prompt"></p><textarea id="writing" placeholder="Write a few words, or leave it for another time…"></textarea><div class="btnrow"><button class="btn primary" onclick="saveWriting()">Save my words</button><button class="btn" onclick="newPrompt()">Another idea</button></div><p class="status" id="writeStatus" aria-live="polite"></p></div><div class="panel"><h2>Saved moments</h2><div id="savedWriting"></div></div>');newPrompt();renderWriting()}
