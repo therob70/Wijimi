@@ -256,13 +256,16 @@ function memory(){
 panel(`
 <div class="panel">
   <h2>Welcome to Memory Lane</h2>
-  <p class="muted">Choose something familiar to enjoy. There is no rush.</p>
+  <p class="muted">A little place for familiar music, favourite films, great sporting moments and stories from years gone by. Choose a shelf and take your time.</p>
   <div class="choices" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
-    <button class="choice" onclick="memoryTab('westerns')">🤠<br><strong>Westerns</strong><br><span class="small">Cowboys and classic films</span></button>
-    <button class="choice" onclick="memoryTab('football')">⚽<br><strong>Football</strong><br><span class="small">Great games and memories</span></button>
-    <button class="choice" onclick="memoryTab('music')">🎵<br><strong>Music</strong><br><span class="small">Songs from the past</span></button>
-    <button class="choice" onclick="memoryTab('television')">📺<br><strong>Television & memories</strong><br><span class="small">Familiar faces and stories</span></button>
+    <button class="choice" onclick="memoryTab('westerns')">🤠<br><strong>Westerns</strong><br><span class="small">Cowboys and frontier adventures</span></button>
+    <button class="choice" onclick="memoryTab('films')">🎬<br><strong>Classic films</strong><br><span class="small">Comedy, adventure and old favourites</span></button>
+    <button class="choice" onclick="memoryTab('music')">🎵<br><strong>Music</strong><br><span class="small">Songs and familiar melodies</span></button>
+    <button class="choice" onclick="memoryTab('television')">📺<br><strong>Television & radio</strong><br><span class="small">Archive programmes and voices</span></button>
+    <button class="choice" onclick="memoryTab('football')">⚽<br><strong>Sport</strong><br><span class="small">Football and sporting memories</span></button>
+    <button class="choice" onclick="openPage('gallery')">🖼️<br><strong>Family photographs</strong><br><span class="small">Your own pictures and memories</span></button>
   </div>
+  <p class="small" style="margin-top:14px">🌿 Some shelves stream from the internet. Personal photographs and locally saved media can be enjoyed offline.</p>
 </div>
 <div id="memoryShelf"></div>
 `);
@@ -273,77 +276,75 @@ const shelves={
 westerns:`
 <div class="panel">
   <h2>🤠 A little time in the Old West</h2>
-  <p class="muted">A couple of classic Westerns to get us started. Choose a film to open its online player.</p>
-  <div class="mini" style="margin-top:12px">
-    <strong>West of the Divide (1934)</strong>
-    <p class="muted">John Wayne stars in this early Western, with George “Gabby” Hayes. Black-and-white, with cattle-rustling and frontier adventure.</p>
-    <div class="btnrow"><a class="btn primary" href="https://publicdomainmovie.net/movie/west-of-the-divide" target="_blank" rel="noopener">Watch this Western</a></div>
-  </div>
+  <p class="muted">Saddle up for familiar faces, frontier towns and classic cowboy adventures.</p>
   <div class="mini" style="margin-top:12px">
     <strong>Angel and the Badman (1947)</strong>
-    <p class="muted">A classic Western starring John Wayne. A quieter story of an outlaw, a Quaker family and a chance to change his ways.</p>
-    <div class="btnrow"><a class="btn" href="https://stream.soapbox.community/classics" target="_blank" rel="noopener">Find it in the Western classics collection</a></div>
+    <p>A John Wayne Western about an outlaw whose life changes after he is cared for by a Quaker family.</p>
+    <p class="small">Online viewing · Internet connection required</p>
+    <div class="btnrow"><a class="btn primary" href="https://stream.soapbox.community/classics" target="_blank" rel="noopener">Browse classic Westerns</a></div>
   </div>
-  <p class="small">These are links to external streaming pages, not films stored inside Wijimi. Availability and copyright status can vary by country. We will verify Irish and EU rights before offering downloads or including films in a commercial library.</p>
+  <div class="mini" style="margin-top:12px">
+    <strong>West of the Divide (1934)</strong>
+    <p>One of John Wayne's early Western adventures, with cattle-rustling and frontier intrigue.</p>
+    <p class="small">Online viewing · External archive</p>
+    <div class="btnrow"><a class="btn" href="https://publicdomainmovie.net/movie/west-of-the-divide" target="_blank" rel="noopener">Find the film</a></div>
+  </div>
+  <div class="mini" style="margin-top:12px">
+    <strong>More cowboy classics</strong>
+    <p>Browse a wider collection of older Westerns, including films featuring Roy Rogers, Gene Autry and other familiar stars.</p>
+    <div class="btnrow"><a class="btn" href="https://www.emol.org/movies/westerns/" target="_blank" rel="noopener">Explore the Western collection</a></div>
+  </div>
+  <p class="small">These are external viewing destinations, not films stored in Wijimi. Public-domain status can vary by country and by individual version or restoration.</p>
 </div>
+<div class="panel"><h2>Remember the Westerns?</h2><p class="muted">Who was your favourite cowboy? John Wayne, Roy Rogers, Gene Autry, or someone else? Did you prefer the horses, the stories or the big adventures?</p></div>`,
+films:`
 <div class="panel">
-  <h2>Remember the Westerns?</h2>
-  <p class="muted">Who was your favourite cowboy? John Wayne, Roy Rogers, Gene Autry, or someone else? Did you prefer the good guys, the horses, or the big adventures?</p>
-</div>`,
-football:`
-<div class="panel">
-  <h2>⚽ Football through the years</h2>
-  <p class="muted">A first taste of the old matches and famous moments.</p>
-  <div class="mini" style="margin-top:12px">
-    <strong>Fight for the F.A. Cup — BFI National Archive</strong>
-    <p class="muted">Kenneth Wolstenholme looks back over more than 30 years of FA Cup finals, with familiar names including Dixie Dean, Stanley Matthews and Danny Blanchflower.</p>
-    <iframe title="BFI Fight for the FA Cup archive film" src="https://www.youtube-nocookie.com/embed/irlpmu-kPtw" width="100%" height="220" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="border:0;border-radius:10px"></iframe>
-    <p class="small">BFI National Archive video on YouTube. Streaming requires internet.</p>
-  </div>
-  <div class="mini" style="margin-top:12px">
-    <strong>Classic World Cup moments</strong>
-    <p class="muted">Explore historic World Cup matches and famous tournament moments through the official FIFA archive.</p>
-    <div class="btnrow"><a class="btn" href="https://www.archives.fifa.com/" target="_blank" rel="noopener">Open FIFA football archive</a><a class="btn" href="https://www.itv.com/watch/world-cup-classics/10a3062" target="_blank" rel="noopener">World Cup Classics on ITVX</a></div>
-  </div>
-  <div class="mini" style="margin-top:12px">
-    <strong>More historic matches</strong>
-    <p class="muted">Footballia has a large online collection of historic full matches. Availability may vary and it is an external service.</p>
-    <div class="btnrow"><a class="btn" href="https://footballia.eu/" target="_blank" rel="noopener">Explore Footballia</a></div>
-  </div>
-  <p class="small">These are online links, not offline Wijimi downloads. Football footage is usually protected by broadcast and competition rights; we would need permission before storing or distributing it in Wijimi.</p>
-</div>
-<div class="panel">
-  <h2>Football memories</h2>
-  <p class="muted">Which team did you follow? Did you play yourself? Who was the best player you ever watched? Was there a match you never forgot?</p>
+  <h2>🎬 Classic films</h2>
+  <p class="muted">A hand-picked starting point for films from another era. Choose a collection to browse and watch online.</p>
+  <div class="mini" style="margin-top:12px"><strong>Classic film collection</strong><p>Comedy, drama, adventure, mystery and memorable old cinema, with titles labelled by source and licence.</p><div class="btnrow"><a class="btn primary" href="https://stream.soapbox.community/classics" target="_blank" rel="noopener">Browse classic films</a></div></div>
+  <div class="mini" style="margin-top:12px"><strong>Free film guide</strong><p>A wider guide to classic films available online, including Westerns, comedies, documentaries and film noir.</p><div class="btnrow"><a class="btn" href="https://www.openculture.com/freemoviesonline" target="_blank" rel="noopener">Explore the film guide</a></div></div>
+  <p class="small">Online streaming requires internet. A film being free to watch does not automatically mean Wijimi can download, store or redistribute it. We will check rights before building an offline library.</p>
 </div>`,
 music:`
 <div class="panel">
-  <h2>🎵 Music from the past</h2>
-  <p class="muted">A small starter collection. Press play to listen online.</p>
+  <h2>🎵 Music through the years</h2>
+  <p class="muted">A familiar song can bring back a whole world. Start with the personal playlist shared for Wijimi, or explore free classical recordings.</p>
   <div class="mini" style="margin-top:12px">
-    <strong>Sad Blues — Norfolk Jazz Quartet (1924)</strong>
-    <p class="muted">A vintage 78 rpm jazz recording hosted by the Internet Archive.</p>
-    <iframe title="Sad Blues audio player" src="https://archive.org/embed/78_sad-blues_norfolk-jazz-quartet-tuston-hare-hollins-williams_gbia0418705b" width="100%" height="90" frameborder="0" allow="autoplay" loading="lazy" style="border:0;border-radius:10px"></iframe>
-    <p class="small"><a href="https://archive.org/details/78_sad-blues_norfolk-jazz-quartet-tuston-hare-hollins-williams_gbia0418705b" target="_blank" rel="noopener">Open recording and rights information</a></p>
+    <strong>🎶 A playlist for Wijimi</strong>
+    <p>A growing selection of songs chosen as a starting point for our music shelf.</p>
+    <iframe title="Wijimi music playlist" src="https://open.spotify.com/embed/playlist/4NhVQcxtaFiIsNCI7eNg3N" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border:0;border-radius:12px"></iframe>
+    <p class="small">Spotify streaming · Internet connection and a suitable Spotify account may be required.</p>
+    <div class="btnrow"><a class="btn" href="https://open.spotify.com/playlist/4NhVQcxtaFiIsNCI7eNg3N" target="_blank" rel="noopener">Open playlist in Spotify</a></div>
   </div>
   <div class="mini" style="margin-top:12px">
-    <strong>More classical music</strong>
-    <p class="muted">Explore recordings from Musopen. Check the licence attached to each individual recording.</p>
-    <a class="btn" href="https://musopen.org/music/" target="_blank" rel="noopener">Explore Musopen</a>
+    <strong>Classical music to relax to</strong>
+    <p>Explore piano, orchestral, strings and much more. Musopen offers free recordings; check the licence on each recording before reusing or storing it in Wijimi.</p>
+    <div class="btnrow"><a class="btn" href="https://player.musopen.org/" target="_blank" rel="noopener">Explore Musopen music</a></div>
   </div>
-  <p class="small">Streaming needs internet. We will add selected songs from your playlist as a separate, properly licensed collection.</p>
+  <p class="small">Streaming needs internet. We can later add an offline music player for audio files stored on the device, with large play, pause and volume controls.</p>
 </div>`,
 television:`
 <div class="panel">
-  <h2>📺 Familiar programmes and memories</h2>
-  <p class="muted">This shelf is ready for familiar television, comedy, documentaries and personal favourites. We will only add programmes when we have a reliable, legitimate source.</p>
-  <div class="mini"><strong>Remember the old days?</strong><p>Which programmes did you look forward to? Was there a comedian, presenter or actor you always enjoyed?</p></div>
-  <div class="mini" style="margin-top:12px"><strong>Make it personal</strong><p>We can add Jimmy’s favourite shows and clips here as we identify them and confirm how they can be played.</p></div>
-</div>`
+  <h2>📺 Familiar television & radio</h2>
+  <p class="muted">Old programmes, familiar voices, Irish stories and radio can all be wonderful company.</p>
+  <div class="mini" style="margin-top:12px"><strong>RTÉ Archives</strong><p>Explore archive stories, photographs, television and radio moments from Irish life.</p><div class="btnrow"><a class="btn primary" href="https://www.rte.ie/archives/" target="_blank" rel="noopener">Explore RTÉ Archives</a></div></div>
+  <div class="mini" style="margin-top:12px"><strong>Listen to RTÉ Radio</strong><p>Listen live or catch up on a selection of recent programmes and podcasts.</p><div class="btnrow"><a class="btn" href="https://www.rte.ie/radio/" target="_blank" rel="noopener">Open RTÉ Radio</a></div></div>
+  <div class="mini" style="margin-top:12px"><strong>Classic television and films</strong><p>Browse the free classics catalogue for older films and selected television content.</p><div class="btnrow"><a class="btn" href="https://stream.soapbox.community/" target="_blank" rel="noopener">Browse the free classics catalogue</a></div></div>
+  <p class="small">Availability varies by programme and location. RTÉ notes that its online archive is growing, but not every broadcast is available to watch or listen to online.</p>
+</div>`,
+football:`
+<div class="panel">
+  <h2>⚽ Sporting memories</h2>
+  <p class="muted">Great teams, famous players and moments that brought everyone together.</p>
+  <div class="mini" style="margin-top:12px"><strong>Fight for the F.A. Cup — BFI National Archive</strong><p>Kenneth Wolstenholme looks back over decades of FA Cup finals and familiar football names.</p><iframe title="BFI Fight for the FA Cup archive film" src="https://www.youtube-nocookie.com/embed/irlpmu-kPtw" width="100%" height="220" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="border:0;border-radius:10px"></iframe><p class="small">Online video · Internet connection required</p></div>
+  <div class="mini" style="margin-top:12px"><strong>FIFA football archive</strong><p>Explore historic tournament material and memorable World Cup moments.</p><div class="btnrow"><a class="btn" href="https://www.archives.fifa.com/" target="_blank" rel="noopener">Explore FIFA archive</a></div></div>
+  <div class="mini" style="margin-top:12px"><strong>Historic full matches</strong><p>Footballia has a large catalogue of historic matches. Availability and access conditions vary.</p><div class="btnrow"><a class="btn" href="https://footballia.eu/" target="_blank" rel="noopener">Browse Footballia</a></div></div>
+  <p class="small">Football footage is generally protected by broadcast and competition rights. These links are for online viewing, not offline Wijimi downloads.</p>
+</div>
+<div class="panel"><h2>Football memories</h2><p class="muted">Which team did you follow? Who was the best player you ever watched? Was there a match you never forgot?</p></div>`
 };
 $('memoryShelf').innerHTML=shelves[which]||shelves.westerns;
 }
-
 const facts=['The first modern Olympic Games were held in Athens in 1896.','The first manned Moon landing took place in 1969.','The Beatles released their first album, Please Please Me, in 1963.','The first public telephone exchange in Ireland opened in Dublin in 1880.','The first episode of Doctor Who was broadcast in 1963.'];let factIndex=0;function showFact(){$('fact').textContent=facts[factIndex++%facts.length]}
 const prompts=['A song that always makes me smile…','A place I remember fondly…','Something I loved doing when I was younger…','A person who taught me something important…'];
 function creative(){panel('<div class="game-select"><button class="game-card" onclick="startWriting()"><span>✍️</span>Write & remember</button><button class="game-card" onclick="startPaint()"><span>🎨</span>Free painting</button><button class="game-card" onclick="startColouring()"><span>🌼</span>Colouring book</button><button class="game-card" onclick="startPaintByNumbers()"><span>🔢</span>Paint by Numbers</button></div><p class="muted" style="text-align:center;margin-top:16px">Choose something creative. There is no right or wrong way to enjoy it.</p>')}
