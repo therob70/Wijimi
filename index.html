@@ -37,9 +37,9 @@ header{display:flex;justify-content:space-between;align-items:center}.brand{font
 const $=id=>document.getElementById(id);
 function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});$('greeting').textContent=d.getHours()<12?'Good morning':d.getHours()<18?'Good afternoon':'Good evening'}tick();setInterval(tick,30000);
 const titles={brain:'Brain Games',gallery:'Gallery',memory:'Memory Lane',creative:'Creative Moments'};
-function openPage(key){$('home').style.display='none';$('page').classList.add('active');$('pageTitle').textContent=titles[key];$('pageIntro').textContent=({brain:'Enjoy a little puzzle. There is no score and no rush.',gallery:'Keep favourite photographs close at hand.',memory:'Familiar music, programmes and stories from the past.',creative:'A gentle space to write, draw and make something.'})[key];({brain:brain,gallery:gallery,memory:memory,creative:creative}[key])();history.pushState({page:key},'', '#'+key);window.scrollTo(0,0)}
+function openPage(key,push=true){$('home').style.display='none';$('page').classList.add('active');$('pageTitle').textContent=titles[key];$('pageIntro').textContent=({brain:'Enjoy a little puzzle. There is no score and no rush.',gallery:'Keep favourite photographs close at hand.',memory:'Familiar music, programmes and stories from the past.',creative:'A gentle space to write, draw and make something.'})[key];({brain:brain,gallery:gallery,memory:memory,creative:creative}[key])();if(push)history.pushState({page:key},'', '#'+key);window.scrollTo(0,0)}
 function goHome(){ $('page').classList.remove('active');$('home').style.display='flex';history.replaceState({page:'home'},' ',location.pathname+location.search);window.scrollTo(0,0)}
-window.addEventListener('popstate',e=>{if(e.state&&e.state.page)openPage(e.state.page);else goHome()});
+window.addEventListener('popstate',e=>{if(e.state&&e.state.page)openPage(e.state.page,false);else goHome()});
 function panel(html){$('content').innerHTML=html}
 let gameIndex=0,score=0;
 const games=[
