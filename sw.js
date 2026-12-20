@@ -1,6 +1,6 @@
 JavaScript
 
-const CACHE_NAME = "wijimi-v1";
+const CACHE_NAME = "wijimi-v2";
 
 const FILES_TO_CACHE = [
   "./",
