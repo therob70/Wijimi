@@ -1,4 +1,4 @@
-const CACHE_NAME = "wijimi-v3";
+const CACHE_NAME = "wijimi-v4";
 const APP_FILES = [
   "./",
   "./index.html",
