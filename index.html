@@ -80,7 +80,50 @@ function previousPhoto(){if(!galleryItems.length)return;galleryIndex=(galleryInd
 function nextPhoto(){if(!galleryItems.length)return;galleryIndex=(galleryIndex+1)%galleryItems.length;openPhoto(galleryIndex)}
 async function deleteCurrentPhoto(){if(!galleryItems.length)return;if(!confirm('Delete this photograph from this device?'))return;const item=galleryItems[galleryIndex],database=await db();await new Promise(resolve=>{const tx=database.transaction('photos','readwrite');tx.objectStore('photos').delete(item.id);tx.oncomplete=resolve});galleryItems.splice(galleryIndex,1);if(!galleryItems.length){closePhoto();await loadPhotos();return}galleryIndex=Math.min(galleryIndex,galleryItems.length-1);await loadPhotos();openPhoto(galleryIndex)}
 window.addEventListener('keydown',e=>{if(!$('photoLightbox')?.classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowRight')nextPhoto();if(e.key==='ArrowLeft')previousPhoto()});
-function memory(){panel('<div class="cards"><div class="mini"><strong>♫ Music</strong><p>Play music files already stored on this device.</p><div class="btnrow"><label class="btn" for="audioFile">Choose music</label><input id="audioFile" type="file" accept="audio/*" hidden></div><audio id="player" controls style="width:100%;margin-top:14px"></audio><p class="small">Music files are not included; choose your own files.</p></div><div class="mini"><strong>TV &amp; Movies</strong><p>A place for familiar programmes and films you choose to add.</p><p class="small">Your own video files can be opened from this device in a later build.</p></div><div class="mini"><strong>Historical Facts</strong><p>Small prompts to spark memories and conversation.</p><button class="btn" onclick="showFact()">Discover a fact</button><p class="fact" id="fact" aria-live="polite"></p></div></div>');$('audioFile').onchange=e=>{const f=e.target.files[0];if(f){$('player').src=URL.createObjectURL(f);$('player').play().catch(()=>{})}}}
+function memory(){
+panel(`
+<div class="panel">
+  <h2>Music from the past</h2>
+  <p class="muted">A little starter collection of older recordings. Press play to listen online.</p>
+  <div class="mini" style="margin-top:14px">
+    <strong>Sad Blues — Norfolk Jazz Quartet (1924)</strong>
+    <p class="muted">A vintage 78 rpm jazz recording, listed as public domain in the United States. The recording is hosted by the Internet Archive.</p>
+    <iframe title="Sad Blues audio player" src="https://archive.org/embed/78_sad-blues_norfolk-jazz-quartet-tuston-hare-hollins-williams_gbia0418705b" width="100%" height="90" frameborder="0" allow="autoplay" loading="lazy" style="border:0;border-radius:10px"></iframe>
+    <p class="small"><a href="https://archive.org/details/78_sad-blues_norfolk-jazz-quartet-tuston-hare-hollins-williams_gbia0418705b" target="_blank" rel="noopener">Open recording and rights information</a></p>
+  </div>
+  <div class="mini" style="margin-top:12px">
+    <strong>More classical music</strong>
+    <p class="muted">Explore recordings from Musopen. Check the licence attached to each individual recording before reusing it.</p>
+    <a class="btn" href="https://musopen.org/music/" target="_blank" rel="noopener">Explore Musopen</a>
+  </div>
+</div>
+<div class="panel">
+  <h2>Classic films</h2>
+  <p class="muted">A first film to try. The Internet Archive player streams the film when online.</p>
+  <div class="mini">
+    <strong>His Girl Friday (1940)</strong>
+    <p class="muted">A fast-moving newsroom comedy starring Cary Grant and Rosalind Russell. Listed as public domain in the United States.</p>
+    <iframe title="His Girl Friday film player" src="https://archive.org/embed/HisGirlFriday1940" width="100%" height="230" frameborder="0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0;border-radius:10px"></iframe>
+    <p class="small"><a href="https://archive.org/details/HisGirlFriday1940" target="_blank" rel="noopener">Open film and rights information</a></p>
+  </div>
+  <div class="mini" style="margin-top:12px">
+    <strong>Discover more free classics</strong>
+    <p class="muted">A curated catalogue of films marked public domain or Creative Commons, with the source and licence shown for each title.</p>
+    <a class="btn" href="https://live.geyetv.com/movies/free" target="_blank" rel="noopener">Browse free classic films</a>
+  </div>
+</div>
+<div class="panel">
+  <h2>Little trips down memory lane</h2>
+  <p class="muted">Gentle conversation starters from familiar decades.</p>
+  <div class="cards">
+    <div class="mini"><strong>The 1950s</strong><p>What songs were playing on the radio? Which dances were popular? What was your favourite place to go?</p></div>
+    <div class="mini"><strong>The 1960s</strong><p>Do you remember the first television programme you loved? Was there a singer you never missed?</p></div>
+  </div>
+</div>
+<div class="panel">
+  <p class="small">Online streaming needs an internet connection. This is a starter test collection, not a final rights-cleared commercial catalogue. Copyright can differ by country; check each recording and film's licence and territorial status before distributing Wijimi or bundling media for offline use.</p>
+</div>`);
+}
 const facts=['The first modern Olympic Games were held in Athens in 1896.','The first manned Moon landing took place in 1969.','The Beatles released their first album, Please Please Me, in 1963.','The first public telephone exchange in Ireland opened in Dublin in 1880.','The first episode of Doctor Who was broadcast in 1963.'];let factIndex=0;function showFact(){$('fact').textContent=facts[factIndex++%facts.length]}
 const prompts=['A song that always makes me smile…','A place I remember fondly…','Something I loved doing when I was younger…','A person who taught me something important…'];
 function creative(){panel('<div class="panel"><h2>A moment to remember</h2><p class="muted" id="prompt"></p><textarea id="writing" placeholder="Write a few words, or leave it for another time…"></textarea><div class="btnrow"><button class="btn primary" onclick="saveWriting()">Save my words</button><button class="btn" onclick="newPrompt()">Another idea</button></div><p class="status" id="writeStatus" aria-live="polite"></p></div><div class="panel"><h2>Saved moments</h2><div id="savedWriting"></div></div>');newPrompt();renderWriting()}
