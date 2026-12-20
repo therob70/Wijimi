@@ -1,5 +1,3 @@
-JSON
-
 {
   "name": "Wijimi",
   "short_name": "Wijimi",
@@ -8,8 +6,8 @@ JSON
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#e9e5dc",
-  "theme_color": "#e9e5dc",
+  "background_color": "#f3d9bd",
+  "theme_color": "#f3d9bd",
   "icons": [
     {
       "src": "./wijimi-icon.svg",
