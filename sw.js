@@ -1,4 +1,5 @@
-const CACHE_NAME = "wijimi-v4";
+const CACHE_NAME = "wijimi-v5";
+const WALLPAPER_URL = "https://cdn.pixabay.com/photo/2024/04/09/22/28/trees-8686902_1280.jpg";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -27,6 +28,19 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
+
+  if (request.url === WALLPAPER_URL) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async cache => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response.ok || response.type === "opaque") await cache.put(request, response.clone());
+        return response;
+      })
+    );
+    return;
+  }
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
