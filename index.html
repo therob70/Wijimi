@@ -154,7 +154,7 @@ function endKeepyRound(){
  if(keepyScore>keepyBest){keepyBest=keepyScore;try{localStorage.setItem('wijimiKeepyBest',String(keepyBest))}catch(e){}}
  if(keepyCupMode){const board=readKeepyCup();board.push({name:keepyPlayerName,score:keepyScore,level:keepyLevel,date:new Date().toISOString()});try{localStorage.setItem('wijimiChristmasCup',JSON.stringify(board))}catch(e){}}
  $('keepyBest').textContent=keepyBest;$('keepyMessage').textContent=keepyScore===0?'Good try! Have another go.':'Well played! You scored '+keepyScore+'!';
- $('keepyStart').textContent=keepyCupMode?'NEXT PLAYER':'PLAY AGAIN';$('keepyStart').style.display='block';
+ $('keepyStart').textContent=keepyCupMode?'NEXT PLAYER':'PLAY AGAIN';$('keepyStart').style.display='block';if(keepyCupMode)$('keepyStart').onclick=()=>{closeKeepyUppy();startChristmasCup()};
  if(keepyCupMode){let result=$('keepyCupResult');if(!result){result=document.createElement('div');result.id='keepyCupResult';result.style.cssText='position:absolute;left:5%;right:5%;top:20%;z-index:6;max-height:55%;overflow:auto;background:#ffffffed;border:2px solid #fff;border-radius:18px;padding:16px;text-align:center;color:#244b36;box-shadow:0 8px 30px #173b2b55';keepyField.append(result)}result.innerHTML='<h2 style="margin:0 0 8px">🏆 Cup leaderboard</h2>'+keepyLeaderboardHtml()+'<p style="font-size:13px">Pass the phone to the next player.</p>';result.style.display='block';$('keepyStart').style.zIndex='7';$('keepyStart').style.top='82%'}
 }
 function closeKeepyUppy(){keepyRunning=false;cancelAnimationFrame(keepyFrame);window.removeEventListener('keydown',keepyKeys);const stage=$('keepyStage');if(stage)stage.remove();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});showGameMenu()}
