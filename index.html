@@ -39,6 +39,8 @@ body.environment-open .content{margin-top:14px}
 @media(min-width:700px){.keepy-field{max-width:1000px}.keepy-player{bottom:7%}}\n@media(max-width:520px){.shell{padding:18px 14px 22px}.home{padding:42px 0 55px}.envs{gap:5px}.orb{width:clamp(55px,15vw,72px);height:clamp(55px,15vw,72px)}.env{gap:9px}.env strong{font-size:clamp(9px,2.7vw,11px);letter-spacing:-.2px}.dot{bottom:8px;width:6px;height:6px}.cards{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./wijimi-icon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="shell">
@@ -302,6 +304,15 @@ function saveWriting(){const value=$('writing').value.trim();if(!value){$('write
 function renderWriting(){const el=$('savedWriting');if(!el)return;const entries=JSON.parse(localStorage.getItem('wijimiMoments')||'[]');el.innerHTML=entries.length?entries.map(x=>'<div class="music-track"><span>'+escapeText(x.text)+'</span><span class="small">'+x.date+'</span></div>').join(''):'<p class="muted">Your saved moments will appear here.</p>'}
 function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showSettings(){panel('<div class="panel"><h2>Settings</h2><p class="muted">This first prototype keeps settings simple. More personal choices can be added after the activities are tested.</p><p class="small">Wijimi is designed to work offline. Your saved writing and gallery photos stay in this browser on this device.</p></div>')}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Wijimi remains usable online if offline setup is unavailable.
+    });
+  });
+}
 </script>
 </body>
 </html>
