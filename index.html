@@ -76,6 +76,92 @@ body.environment-open .content{margin-top:14px}.creative-tools{display:flex;flex
  .word-side .btnrow{gap:6px;margin-top:8px}
  .word-side .btn{font-size:12px;padding:8px 10px}
 }
+
+/* Wijimi calm visual theme — shared across home, environments and activities. */
+:root{
+ --ink:#243d4a;--muted:#607985;--orange:#d98a50;--green:#709b80;
+ --blue:#6d98b7;--purple:#9984b5;--glass:rgba(250,252,249,.88);
+ --surface:rgba(250,252,249,.94);--line:rgba(255,255,255,.82);
+ --shadow:0 12px 30px rgba(34,58,66,.12);
+}
+html{min-height:100%;background:#dce7e3}
+body{
+ color:var(--ink);
+ background-color:#dce7e3;
+ background-image:linear-gradient(180deg,rgba(239,244,238,.34),rgba(213,228,222,.48)),url('https://cdn.pixabay.com/photo/2024/04/09/22/28/trees-8686902_1280.jpg');
+ background-position:center center;background-size:cover;background-attachment:fixed;
+}
+.shell{min-height:100svh;padding-top:clamp(18px,3vh,30px);padding-bottom:clamp(20px,3vh,32px)}
+header{min-height:48px}
+.brand{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:clamp(27px,3.2vw,33px);font-weight:600;letter-spacing:-1.35px;color:#294654}
+.clock{font-size:clamp(23px,3vw,27px);color:#294654;font-weight:400;letter-spacing:.02em}
+.date{color:#536e77;font-size:12px;letter-spacing:.02em}
+.home{padding:clamp(38px,8vh,78px) 0 clamp(46px,8vh,76px)}
+.welcome{margin-bottom:clamp(34px,6vh,54px)}
+.welcome h1,.page h1{color:#294654;font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em}
+.welcome p,.intro{color:#526d74;line-height:1.55}
+.envs{gap:clamp(12px,3.2vw,42px);width:min(100%,790px)}
+.env{gap:13px;color:#294654}
+.orb{
+ background:rgba(250,252,249,.94);border:1px solid rgba(255,255,255,.98);
+ box-shadow:0 9px 22px rgba(35,59,66,.13),inset 0 2px 4px rgba(255,255,255,.98),inset 0 -2px 5px rgba(48,77,79,.045);
+}
+.env .orb svg{stroke:var(--tone);stroke-width:1.65}
+.dot{width:7px;height:7px;box-shadow:0 1px 4px color-mix(in srgb,var(--tone) 28%,transparent)}
+.env strong{font-size:clamp(11px,1.35vw,15px);font-weight:600;letter-spacing:.005em}
+.page{padding:clamp(28px,5vh,48px) 0 28px}
+.page h1{margin-bottom:12px}
+.panel{
+ background:var(--glass);border:1px solid var(--line);border-radius:22px;
+ box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.panel h2{color:#304f57;font-weight:600}
+.muted,.small{color:#5d747b}
+.btn,.choice,.game-card,.pair-card,.ttt-cell,.number-trail button,.domino-tile,.tile-puzzle button{
+ color:#294852;border-color:rgba(255,255,255,.92);
+ box-shadow:0 4px 12px rgba(35,59,66,.08);
+}
+.btn{background:rgba(250,252,249,.94);border-radius:999px;padding:11px 19px}
+.btn.primary{background:#527d72;border-color:#527d72;color:#fff}
+.btn:focus-visible,.env:focus-visible,.choice:focus-visible,.game-card:focus-visible{
+ outline:3px solid #416b70;outline-offset:4px
+}
+.settings{
+ width:44px;height:44px;padding:0;border-radius:50%;font-size:0;
+ display:grid;place-items:center;align-self:flex-end;margin-top:12px;
+ background:rgba(250,252,249,.88);border:1px solid rgba(255,255,255,.95);
+}
+.settings:before{content:"⚙";font-size:22px;line-height:1;color:#58717a}
+textarea,input[type=text]{color:#294852;background:#fff;border-color:#cbd9d5}
+.choice,.game-card,.pair-card,.ttt-cell,.number-trail button{background:rgba(250,252,249,.94)}
+.game-card{border-radius:20px}
+.photo-grid img{box-shadow:0 4px 14px rgba(35,59,66,.12)}
+@media(max-width:520px){
+ .home{padding:clamp(38px,8vh,58px) 0 55px}
+ .envs{gap:7px}
+ .env strong{font-size:clamp(9px,2.7vw,12px);letter-spacing:-.15px}
+ .orb{box-shadow:0 7px 17px rgba(35,59,66,.13),inset 0 2px 4px rgba(255,255,255,.98)}
+ .page{padding-top:25px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#e7eeec;--muted:#b7c8c6;--glass:rgba(25,39,45,.88);--surface:rgba(25,39,45,.94);--line:rgba(205,224,220,.13)}
+ html,body{background-color:#17272d}
+ body{background-image:linear-gradient(180deg,rgba(13,25,30,.76),rgba(18,34,38,.84)),url('https://cdn.pixabay.com/photo/2024/04/09/22/28/trees-8686902_1280.jpg')}
+ .brand,.clock,.welcome h1,.page h1,.env{color:#edf3ef}
+ .date,.welcome p,.intro,.muted,.small{color:#bdcfca}
+ .orb{background:linear-gradient(145deg,#293b40,#17262b);border-color:#3a5053;box-shadow:0 9px 22px rgba(0,0,0,.24),inset 0 2px 4px rgba(255,255,255,.07),inset 0 -3px 6px rgba(0,0,0,.22)}
+ .env .orb svg{stroke:var(--tone)}
+ .panel{background:var(--glass);border-color:var(--line);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+ .panel h2{color:#e2eeea}
+ .btn,.choice,.game-card,.pair-card,.ttt-cell,.number-trail button,.domino-tile,.tile-puzzle button,.settings{
+  color:#e7efeb;background:rgba(35,53,58,.96);border-color:rgba(210,230,224,.16);box-shadow:0 4px 13px rgba(0,0,0,.2)
+ }
+ .btn.primary{background:#527d72;border-color:#527d72;color:white}
+ textarea,input[type=text]{background:#203238;color:#edf3ef;border-color:#52696b}
+ .settings:before{color:#d8e8e2}
+ .status{color:#c3d9ce}
+}
+
 </style>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./wijimi-icon.svg" type="image/svg+xml">
@@ -93,7 +179,7 @@ body.environment-open .content{margin-top:14px}.creative-tools{display:flex;flex
 </nav>
 </main>
 <section class="page" id="page"><h1 id="pageTitle"></h1><p class="intro" id="pageIntro"></p><div class="content" id="content"></div><button class="btn homebtn" onclick="goHome()">Home</button></section>
-<button class="btn settings" onclick="showSettings()">Settings</button>
+<button class="btn settings" onclick="showSettings()" aria-label="Settings" title="Settings">Settings</button>
 </div>
 <script>
 const $=id=>document.getElementById(id);
